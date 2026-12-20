@@ -1,0 +1,50 @@
+name: sync-delivery-to-gh-pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'delivery/**'
+      - '.github/workflows/sync-delivery-to-gh-pages.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: sync-gh-pages
+  cancel-in-progress: false
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-src
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages-dst
+      - name: Decode binary ZIPs and copy delivery HTMLs
+        run: |
+          set -e
+          mkdir -p gh-pages-dst/delivery/files
+          cp main-src/delivery/*.html gh-pages-dst/delivery/
+          for f in main-src/delivery/b64/*.zip.b64; do
+            [ -f "$f" ] || continue
+            base="$(basename "$f" .b64)"
+            base64 -d "$f" > "gh-pages-dst/delivery/files/$base"
+            unzip -t "gh-pages-dst/delivery/files/$base"
+          done
+      - name: Commit and push to gh-pages
+        working-directory: gh-pages-dst
+        run: |
+          git config user.name "AHLGoOS Deploy Bot"
+          git config user.email "support@ahlgoos.com"
+          git add delivery/
+          if git diff --cached --quiet; then
+            echo "No changes to push"
+          else
+            git commit -m "Publish AHLGoOS instant-download ZIP bundles and updated delivery pages"
+            git push origin gh-pages
+          fi
