@@ -1,21 +1,36 @@
-name: build-pages
+name: deploy-pages
 on:
   push:
     branches: [main]
   workflow_dispatch: {}
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
 jobs:
-  build:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          mkdir -p out
-          cp -r *.html styles.css robots.txt sitemap.xml llms.txt .nojekyll CNAME og-card.svg favicon.svg out/
-          if [ -d delivery ]; then cp -r delivery out/; fi
-          cd out
-          git init -b gh-pages
-          git add -A
-          git -c user.name=ahlgoos-bot -c user.email=bot@users.noreply.github.com commit -m "deploy ahlgoos.com"
-          git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} gh-pages
+      - name: Stage site files
+        run: |
+          mkdir -p _site
+          cp -r *.html styles.css robots.txt sitemap.xml llms.txt .nojekyll CNAME og-card.svg favicon.svg _site/
+          if [ -d delivery ]; then cp -r delivery _site/; fi
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
