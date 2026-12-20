@@ -22,7 +22,13 @@
     .contact-hero{background:#010D2E;color:#fff;padding:56px 0 40px}
     .contact-hero h1{color:#fff;margin:.3em 0}
     .contact-hero .eyebrow{color:#C5A059}
-  </style>
+    .enq-field{display:block;margin-bottom:14px}
+    .enq-field label{display:block;font-weight:600;margin-bottom:6px;color:#010D2E}
+    .enq-field input,.enq-field select,.enq-field textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:12px;border:1px solid rgba(1,13,46,.25);border-radius:10px;background:#F4F6FA;color:#010D2E}
+    .enq-field textarea{min-height:140px}
+    .btn-gold{background:#C5A059;color:#010D2E;border:none;font-weight:700}
+    .fallback-link{display:inline-block;margin-top:12px;font-size:.9rem;color:#010D2E;opacity:.75}
+</style>
 </head>
 <body>
 
@@ -44,36 +50,33 @@
       <div class="container contact-wrap">
         <div class="eyebrow">Contact</div>
         <h1>UK SME Diagnostic &amp; Support</h1>
-        <p>Enquire about a diagnostic for your organisation, licence support, or choosing the right GBP pack. We reply by email on UK business days.</p>
+        <p>Write your enquiry below and send it in one click through Gmail or Outlook on the web. No desktop email app needed. We reply on UK business days.</p>
       </div>
     </section>
     <section class="section section-alt" style="background:#F4F6FA">
       <div class="container contact-wrap">
         <div class="contact-card">
-          <h2>Email our support team</h2>
-          <div class="contact-email" id="support-email">support@ahlgoos.com</div>
+          <h2>Direct Enquiry Form</h2>
+          <form id="enq-form" onsubmit="return false;">
+            <div class="enq-field"><label for="enq-org">Organisation / Name</label><input id="enq-org" type="text" autocomplete="organization" placeholder="e.g. Your Company Ltd"></div>
+            <div class="enq-field"><label for="enq-focus">Focus</label>
+              <select id="enq-focus">
+                <option>Core VAT &amp; Cashflow OS (£79)</option>
+                <option>Executive Finance Control Suite (£149)</option>
+                <option>Multi-Entity Organisation Pack (£299)</option>
+                <option selected>UK SME Diagnostic / General Enquiry</option>
+              </select></div>
+            <div class="enq-field"><label for="enq-msg">Message</label><textarea id="enq-msg" placeholder="Tell us about your organisation, UK VAT or cashflow needs, and any questions."></textarea></div>
+          </form>
           <div class="contact-actions">
-            <button type="button" class="btn btn-primary" id="copy-email">Copy support@ahlgoos.com</button>
-            <a class="btn btn-outline-navy" href="mailto:support@ahlgoos.com?subject=AHLGoOS%20UK%20SME%20Diagnostic%20Request">Open Email App</a>
+            <a class="btn btn-primary" id="send-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support@ahlgoos.com" target="_blank" rel="noopener">Send via Gmail (Web)</a>
+            <a class="btn btn-gold" id="send-outlook" href="https://outlook.live.com/mail/0/deeplink/compose?to=support@ahlgoos.com" target="_blank" rel="noopener">Send via Outlook (Web)</a>
+            <button type="button" class="btn btn-outline-navy" id="copy-email">Copy support@ahlgoos.com</button>
+            <button type="button" class="btn btn-outline-navy" id="copy-enquiry">Copy Enquiry Text</button>
           </div>
-          <div class="copy-feedback" id="email-feedback" aria-live="polite"></div>
-          <p style="font-size:.9rem;opacity:.8">Viewing this inside the YouTube or Instagram app? Tap “Copy”, then paste the address into Gmail, Outlook or any email app.</p>
-        </div>
-        <div class="contact-card">
-          <h2>Ready-to-copy enquiry template</h2>
-          <p>Paste this into your email and complete each line.</p>
-          <textarea class="contact-template" id="enquiry-template" readonly>Subject: AHLGoOS UK SME Diagnostic Request
-
-Organisation name:
-Your role:
-Number of UK entities:
-Main focus (UK VAT reconciliation / 13-week cashflow / rebate & margin control):
-Preferred pack (Core VAT & Cashflow OS £79 / Executive Finance Control Suite £149 / Multi-Entity Organisation Pack £299):
-Anything else we should know:</textarea>
-          <div class="contact-actions" style="margin-top:12px">
-            <button type="button" class="btn btn-primary" id="copy-template">Copy template</button>
-          </div>
-          <div class="copy-feedback" id="template-feedback" aria-live="polite"></div>
+          <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+          <a class="fallback-link" id="send-mailto" href="mailto:support@ahlgoos.com?subject=AHLGoOS%20UK%20SME%20Diagnostic%20Request">Open Default Mail App</a>
+          <p style="font-size:.9rem;opacity:.8">Our address: <strong>support@ahlgoos.com</strong>. On the YouTube or Instagram app, tap “Copy Enquiry Text” and paste it into any email app.</p>
         </div>
         <div class="contact-links">
           <a class="btn btn-outline-navy" href="https://ahlgoos.com/">Back to AHLGoOS home</a>
@@ -85,21 +88,28 @@ Anything else we should know:</textarea>
 
   <script>
     (function(){
-      function fallbackCopy(text){
-        var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
-        ta.style.position='fixed';ta.style.top='0';ta.style.left='0';ta.style.opacity='0';
-        document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
-        var ok=false;try{ok=document.execCommand('copy');}catch(e){}
-        document.body.removeChild(ta);return ok;
+      var TO='support@ahlgoos.com';
+      function $(id){return document.getElementById(id);}
+      function build(){
+        var org=$('enq-org').value.trim(), focus=$('enq-focus').value, msg=$('enq-msg').value.trim();
+        var subject='AHLGoOS Enquiry: '+focus+(org?' | '+org:'');
+        var body='Hello AHLGoOS team,\n\nOrganisation / Name: '+(org||'-')+'\nFocus: '+focus+'\n\nMessage:\n'+(msg||'-')+'\n\nKind regards,\n'+(org||'');
+        return {s:subject,b:body};
       }
-      function copy(text,fb){
-        var done=function(ok){fb.textContent=ok?'Copied!':'Please press and hold to copy: '+text;setTimeout(function(){fb.textContent='';},4000);};
-        if(navigator.clipboard&&window.isSecureContext){
-          navigator.clipboard.writeText(text).then(function(){done(true);},function(){done(fallbackCopy(text));});
-        }else{done(fallbackCopy(text));}
+      function update(){
+        var e=build(), s=encodeURIComponent(e.s), b=encodeURIComponent(e.b);
+        $('send-gmail').href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+s+'&body='+b;
+        $('send-outlook').href='https://outlook.live.com/mail/0/deeplink/compose?to='+TO+'&subject='+s+'&body='+b;
+        $('send-mailto').href='mailto:'+TO+'?subject='+s+'&body='+b;
       }
-      document.getElementById('copy-email').addEventListener('click',function(){copy('support@ahlgoos.com',document.getElementById('email-feedback'));});
-      document.getElementById('copy-template').addEventListener('click',function(){copy(document.getElementById('enquiry-template').value,document.getElementById('template-feedback'));});
+      ['enq-org','enq-focus','enq-msg'].forEach(function(id){$(id).addEventListener('input',update);$(id).addEventListener('change',update);});
+      ['send-gmail','send-outlook','send-mailto'].forEach(function(id){$(id).addEventListener('click',update);});
+      function fallbackCopy(t){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='0';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);var ok=false;try{ok=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);return ok;}
+      function copy(t){var fb=$('copy-feedback');var done=function(ok){fb.textContent=ok?'Copied!':'Please press and hold to copy: '+TO;setTimeout(function(){fb.textContent='';},4000);};
+        if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){done(true);},function(){done(fallbackCopy(t));});}else{done(fallbackCopy(t));}}
+      $('copy-email').addEventListener('click',function(){copy(TO);});
+      $('copy-enquiry').addEventListener('click',function(){var e=build();copy('To: '+TO+'\nSubject: '+e.s+'\n\n'+e.b);});
+      update();
     })();
   </script>
 <footer class="site-footer">
