@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /delivery/
+
+Sitemap: https://ahlgoos.com/sitemap.xml

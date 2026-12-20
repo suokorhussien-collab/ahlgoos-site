@@ -1,0 +1,21 @@
+name: build-pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p out
+          cp -r *.html styles.css robots.txt sitemap.xml llms.txt .nojekyll CNAME og-card.svg favicon.svg out/
+          if [ -d delivery ]; then cp -r delivery out/; fi
+          cd out
+          git init -b gh-pages
+          git add -A
+          git -c user.name=ahlgoos-bot -c user.email=bot@users.noreply.github.com commit -m "deploy ahlgoos.com"
+          git push -f https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }} gh-pages

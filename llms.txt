@@ -1,0 +1,18 @@
+# AHLGoOS — UK Financial Control & VAT Operating Systems
+
+> Executive Microsoft Excel operating systems for UK Ltd companies, Finance Directors, and multi-entity groups. Priced in GBP (£) on one-off commercial licences via Stripe.
+
+- Website: https://ahlgoos.com/
+- Support & Onboarding Desk: support@ahlgoos.com
+- Currency & Market: GBP (£), United Kingdom (en-GB)
+
+## Commercial Licences (One-Off GBP)
+- Core VAT & Cashflow OS (£79): https://ahlgoos.com/uk-vat-cashflow-excel-template.html
+- Executive Finance Control Suite (£149): https://ahlgoos.com/board-pack-excel-template-uk.html
+- Multi-Entity Organisation Pack (£299): https://ahlgoos.com/multi-entity-consolidation-excel-uk.html
+
+## Additional Resources
+- Official Links Hub: https://ahlgoos.com/links.html
+- Privacy Policy (UK GDPR): https://ahlgoos.com/privacy-policy.html
+- Commercial Licence Terms: https://ahlgoos.com/terms.html
+- Refund Policy: https://ahlgoos.com/refund-policy.html
