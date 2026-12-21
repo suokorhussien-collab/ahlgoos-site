@@ -1,4 +1,11 @@
-User-agent: *
+# AHLGoOS — Search & AI Search Crawler Policy
+# Google, Gemini, ChatGPT, Grok, Perplexity, Claude, Bing
+
+User-agent: Googlebot
+Allow: /
+Disallow: /delivery/
+
+User-agent: Google-Extended
 Allow: /
 Disallow: /delivery/
 
@@ -6,7 +13,39 @@ User-agent: OAI-SearchBot
 Allow: /
 Disallow: /delivery/
 
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /delivery/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /delivery/
+
+User-agent: GrokBot
+Allow: /
+Disallow: /delivery/
+
+User-agent: xAI-Grok
+Allow: /
+Disallow: /delivery/
+
 User-agent: PerplexityBot
+Allow: /
+Disallow: /delivery/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /delivery/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /delivery/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /delivery/
+
+User-agent: Claude-User
 Allow: /
 Disallow: /delivery/
 
@@ -14,4 +53,9 @@ User-agent: Bingbot
 Allow: /
 Disallow: /delivery/
 
+User-agent: *
+Allow: /
+Disallow: /delivery/
+
 Sitemap: https://ahlgoos.com/sitemap.xml
+# AI Context Index: https://ahlgoos.com/llms.txt
