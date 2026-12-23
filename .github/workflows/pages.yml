@@ -26,6 +26,7 @@ jobs:
           mkdir -p _site
           cp -r *.html styles.css robots.txt sitemap.xml llms.txt .nojekyll CNAME og-card.svg favicon.svg _site/
           if [ -d delivery ]; then cp -r delivery _site/; fi
+          if [ -d vat ]; then cp -r vat _site/; fi
           if [ -d _site/delivery/b64 ]; then
             mkdir -p _site/delivery/files
             for f in _site/delivery/b64/*.zip.b64; do
