@@ -1,0 +1,33 @@
+name: enable-https-check
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/enable-https.yml'
+  workflow_dispatch: {}
+permissions:
+  pages: write
+jobs:
+  check-and-enable-https:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query and attempt Enforce HTTPS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "=== GET /pages ==="
+          curl -sS -w "\nHTTP %{http_code}\n" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/pages"
+          echo "=== PUT /pages https_enforced=true ==="
+          curl -sS -w "\nHTTP %{http_code}\n" -X PUT \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/pages" \
+            -d '{"https_enforced":true}'
+          echo "=== GET /pages after ==="
+          curl -sS -w "\nHTTP %{http_code}\n" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            "https://api.github.com/repos/${{ github.repository }}/pages"
