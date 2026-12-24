@@ -3,20 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy Policy — AHLGoOS</title>
-<meta name="description" content="UK GDPR privacy disclosures for AHLGoOS, Payhip storefront delivery, and Stripe payment processing.">
+<title>Privacy Policy (UK GDPR &amp; EU RGPD) — AHLGoOS</title>
+<meta name="description" content="AHLGoOS Privacy Policy detailing data controller, legal bases, Payhip/Stripe/GitHub Pages/Porkbun processors, retention periods, and UK ICO / France CNIL rights.">
 <link rel="canonical" href="https://ahlgoos.com/privacy-policy.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Privacy Policy — AHLGoOS">
-<meta property="og:description" content="UK GDPR privacy disclosures for AHLGoOS, Payhip storefront delivery, and Stripe payment processing.">
+<meta property="og:title" content="Privacy Policy (UK GDPR &amp; EU RGPD) — AHLGoOS">
+<meta property="og:description" content="AHLGoOS Privacy Policy detailing data controller, legal bases, Payhip/Stripe/GitHub Pages/Porkbun processors, retention periods, and UK ICO / France CNIL rights.">
 <meta property="og:url" content="https://ahlgoos.com/privacy-policy.html">
 <meta property="og:image" content="https://ahlgoos.com/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Privacy Policy — AHLGoOS">
-<meta name="twitter:description" content="UK GDPR privacy disclosures for AHLGoOS, Payhip storefront delivery, and Stripe payment processing.">
+<meta name="twitter:title" content="Privacy Policy (UK GDPR &amp; EU RGPD) — AHLGoOS">
+<meta name="twitter:description" content="AHLGoOS Privacy Policy detailing data controller, legal bases, Payhip/Stripe/GitHub Pages/Porkbun processors, retention periods, and UK ICO / France CNIL rights.">
 <meta name="twitter:image" content="https://ahlgoos.com/og-card.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
-:root { --navy:#0B1F3A; --navy-card:#112A4D; --emerald:#10B981; --gold:#D4A017; --slate:#475569; --bg:#F8FAFC; --ink:#0F172A; }
+:root { --navy:#0B1F3A; --navy-card:#112A4D; --emerald:#10B981; --emerald-dark:#059669; --gold:#D4A017; --slate:#475569; --bg:#F8FAFC; --ink:#0F172A; }
 * { box-sizing:border-box; }
 body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
 a { color:#0B1F3A; }
@@ -29,35 +30,55 @@ nav { display:flex; justify-content:space-between; align-items:center; flex-wrap
 .nav-links a { color:#E2E8F0; text-decoration:none; font-size:0.95rem; font-weight:500; }
 .nav-links a:hover { color:var(--emerald); }
 .hero { background:var(--navy); color:#F8FAFC; padding:56px 0 48px; }
-.hero h1 { font-size:clamp(1.9rem,4vw,2.85rem); line-height:1.2; margin:0 0 16px; max-width:860px; }
-.hero p { color:#CBD5E1; font-size:1.1rem; max-width:760px; margin:0 0 24px; }
+.hero h1 { font-size:clamp(1.85rem,4vw,2.85rem); line-height:1.2; margin:0 0 16px; max-width:860px; }
+.hero p { color:#CBD5E1; font-size:1.08rem; max-width:760px; margin:0 0 24px; }
 .pill { display:inline-block; background:var(--emerald); color:var(--navy); font-weight:700; font-size:0.82rem; padding:6px 12px; border-radius:999px; margin-bottom:14px; }
-.btn { display:inline-block; background:var(--emerald); color:var(--navy); font-weight:700; text-decoration:none; padding:12px 22px; border-radius:10px; }
+.btn { display:inline-block; background:var(--emerald); color:var(--navy); font-weight:700; text-decoration:none; padding:12px 20px; border-radius:10px; font-size:0.95rem; }
+.btn:hover { background:#34D399; }
 .btn-gold { background:var(--gold); color:var(--navy); }
+.btn-gold:hover { background:#EAB308; }
 .trust { margin-top:18px; font-size:0.9rem; color:#94A3B8; }
-section { padding:48px 0; }
-h2 { color:var(--navy); font-size:1.7rem; margin:0 0 12px; }
+section { padding:46px 0; }
+h1.page-title { color:var(--navy); font-size:clamp(1.65rem,3.5vw,2.3rem); margin:0 0 12px; line-height:1.22; }
+h2 { color:var(--navy); font-size:1.65rem; margin:0 0 12px; }
 .sub { color:var(--slate); margin:0 0 26px; }
-.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
-.card { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 6px rgba(11,31,58,0.04); }
-.eyebrow { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:#059669; margin-bottom:6px; }
-.card h3 { margin:0 0 8px; font-size:1.15rem; color:var(--navy); }
-.price { font-size:1.45rem; font-weight:800; color:var(--navy); margin:10px 0 6px; }
-.meta { font-size:0.85rem; color:var(--slate); margin-bottom:14px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; }
+.card { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 6px rgba(11,31,58,0.04); }
+.card-thumb { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border-radius:10px; border:1px solid #E2E8F0; margin-bottom:14px; display:block; background:#0B1F3A; }
+.eyebrow { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:var(--emerald-dark); margin-bottom:6px; }
+.card h3 { margin:0 0 8px; font-size:1.12rem; color:var(--navy); }
+.card-desc { color:var(--slate); font-size:0.92rem; margin:0 0 10px; }
+.spec-list { margin:0 0 12px; padding-left:18px; color:#334155; font-size:0.86rem; }
+.spec-list li { margin-bottom:4px; }
+.price { font-size:1.42rem; font-weight:800; color:var(--navy); margin:8px 0 4px; }
+.vat-note { font-size:0.8rem; color:var(--slate); margin:0 0 6px; }
+.meta { font-size:0.84rem; color:var(--slate); margin-bottom:14px; }
+.table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:28px; border:1px solid #E2E8F0; border-radius:12px; background:#FFFFFF; box-shadow:0 2px 6px rgba(11,31,58,0.04); }
+table.cmp { width:100%; border-collapse:collapse; min-width:640px; font-size:0.92rem; }
+table.cmp th, table.cmp td { padding:12px 14px; text-align:left; border-bottom:1px solid #E2E8F0; vertical-align:top; }
+table.cmp thead th { background:var(--navy); color:#F8FAFC; font-weight:700; }
+table.cmp tbody tr:nth-child(even) { background:#F8FAFC; }
+table.cmp tbody th { color:var(--navy); font-weight:700; width:24%; }
 .faq-item { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:18px 20px; margin-bottom:14px; }
-.faq-item h3 { margin:0 0 6px; font-size:1.05rem; color:var(--navy); }
-.faq-item p { margin:0; color:var(--slate); }
+.faq-item h2, .faq-item h3 { margin:0 0 8px; font-size:1.08rem; color:var(--navy); }
+.faq-item p { margin:0 0 10px; color:#334155; }
+.faq-item p:last-child { margin-bottom:0; }
+.faq-item ul { margin:6px 0 10px; padding-left:20px; color:#334155; }
+.faq-item li { margin-bottom:6px; }
+.guide-bar { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:18px 20px; margin-top:28px; }
+.guide-bar h3 { margin:0 0 10px; font-size:1.05rem; color:var(--navy); }
+.guide-links { display:flex; flex-wrap:wrap; gap:10px; }
+.guide-links a { background:#F1F5F9; color:var(--navy); text-decoration:none; padding:6px 12px; border-radius:8px; font-size:0.88rem; font-weight:600; border:1px solid #E2E8F0; }
+.guide-links a:hover { background:#ECFDF5; border-color:var(--emerald); }
 footer { background:var(--navy); color:#CBD5E1; padding:32px 0; font-size:0.9rem; }
 footer a { color:#10B981; text-decoration:none; }
-/* social icons (T-111 prep) */
 .social-links { display:flex; justify-content:flex-start; align-items:center; gap:10px; margin:14px 0 6px; flex-wrap:wrap; }
 .social-links .social-label { color:#CBD5E1; font-size:0.9rem; margin-right:2px; }
 .social-links a.social-icon { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:#112A4D; border:1px solid #475569; color:#F8FAFC; text-decoration:none; transition:background .15s,border-color .15s,color .15s; }
 .social-links a.social-icon:hover, .social-links a.social-icon:focus-visible { background:#10B981; border-color:#10B981; color:#0B1F3A; outline:none; }
 .social-links a.social-icon:focus-visible { box-shadow:0 0 0 3px rgba(16,185,129,.45); }
 </style>
-
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Privacy Policy (UK GDPR & EU RGPD) — AHLGoOS", "url": "https://ahlgoos.com/privacy-policy.html", "description": "AHLGoOS Privacy Policy detailing data controller, legal bases, Payhip/Stripe/GitHub Pages/Porkbun processors, retention periods, and UK ICO / France CNIL rights.", "inLanguage": "en-GB", "isPartOf": {"@type": "WebSite", "name": "AHLGoOS", "url": "https://ahlgoos.com/"}}</script>
 </head>
 <body>
 <header><div class="wrap"><nav>
@@ -65,20 +86,57 @@ footer a { color:#10B981; text-decoration:none; }
   <div class="nav-links">
     <a href="/#core-suites">Core Suites</a>
     <a href="/#specialist-ledgers">Specialist Ledgers</a>
-    <a href="/hmrc-vat-return-excel-uk.html">UK Guides</a>
+    <a href="/#uk-guides">UK Guides</a>
     <a href="/links.html">Storefront</a>
     <a href="/contact.html">Contact</a>
   </div>
 </nav></div></header>
 <section><div class="wrap">
-  <h1>Privacy Policy</h1>
-  <p class="sub">Last updated: 23 December 2026 · Applicable under UK GDPR and the Data Protection Act 2018.</p>
-  <h2>1. Data Controller &amp; Contact</h2>
-  <p>AHLGoOS operates as an independent B2B digital workbook publisher. Contact: <a href="mailto:support@ahlgoos.com">support@ahlgoos.com</a> (response within 1 UK business day).</p>
-  <h2>2. Storefront &amp; Payment Processing (Payhip &amp; Stripe)</h2>
-  <p>All 16 AHLGoOS workbooks are sold and delivered exclusively through <strong>Payhip</strong> (<a href="https://payhip.com/AHLGoOS">payhip.com/AHLGoOS</a>). Card payments at Payhip checkout are processed securely in GBP (£) by <strong>Stripe</strong> as the payment processor wired inside Payhip. AHLGoOS never sees or stores your payment card details.</p>
-  <h2>3. Data We Receive &amp; Retention</h2>
-  <p>We receive only order confirmation details (buyer name, email address, product SKU, and transaction reference) required for digital licence verification, customer support, and statutory accounting records. You may request access, rectification, or erasure by emailing support@ahlgoos.com.</p>
+<h1 class="page-title">Privacy Policy</h1>
+<div class="faq-item">
+  <h2>1. Data Controller &amp; Scope</h2>
+  <p>This Privacy Policy explains how AHLGoOS (website: <a href="https://ahlgoos.com" rel="noopener">https://ahlgoos.com</a>, storefront: <a href="https://payhip.com/AHLGoOS" rel="noopener">https://payhip.com/AHLGoOS</a>, contact: <a href="mailto:support@ahlgoos.com">support@ahlgoos.com</a>) collects and processes personal data in compliance with the UK General Data Protection Regulation (UK GDPR), the UK Data Protection Act 2018, and the EU General Data Protection Regulation (EU GDPR / RGPD).</p>
+</div>
+<div class="faq-item">
+  <h2>2. Personal Data We Collect</h2>
+  <ul><li>Order &amp; Billing Data: name, email address, billing country/address, VAT details where provided, purchased product(s), order reference, and payment status (supplied via Payhip and Stripe; AHLGoOS never sees or stores your full payment card number).</li><li>Support Correspondence: your email address, order reference, and message content when you contact <a href="mailto:support@ahlgoos.com">support@ahlgoos.com</a>.</li><li>Technical &amp; Server Logs: standard web-server access logs (IP address, browser type, request timestamp) generated automatically by our storefront host (Payhip) and static website host (GitHub Pages) for security and availability.</li></ul>
+</div>
+<div class="faq-item">
+  <h2>3. Purposes &amp; Legal Bases for Processing</h2>
+  <ul><li>Order fulfilment, digital file delivery, invoicing &amp; licence administration: Performance of a contract (Art. 6(1)(b) UK/EU GDPR).</li><li>Handling refund requests &amp; customer support: Performance of a contract and our legitimate interest in resolving enquiries promptly (Art. 6(1)(b) &amp; Art. 6(1)(f)).</li><li>Tax, VAT &amp; statutory accounting records: Compliance with a legal obligation (Art. 6(1)(c)).</li><li>Fraud prevention &amp; storefront/website security: Legitimate interests in protecting buyers and our platform (Art. 6(1)(f)).</li><li>Optional product updates or announcements: Consent only where you explicitly opt in (Art. 6(1)(a)); we do not send unsolicited marketing emails and never sell, rent, or trade your personal data.</li></ul>
+</div>
+<div class="faq-item">
+  <h2>4. Recipients &amp; Third-Party Service Providers (Processors)</h2>
+  <p>We share personal data only with essential service providers required to operate the storefront, process payments, deliver downloads, and answer support emails:</p>
+  <ul><li>Payhip — storefront hosting, checkout, UK/EU VAT handling, invoicing, and digital download delivery.</li><li>Stripe — payment processing, card security, and fraud prevention.</li><li>GitHub Pages (GitHub, Inc.) — static hosting of our informational website (ahlgoos.com).</li><li>Domain &amp; Email Hosting Provider (Porkbun / email host) — routing and delivery of support correspondence sent to <a href="mailto:support@ahlgoos.com">support@ahlgoos.com</a>.</li></ul>
+</div>
+<div class="faq-item">
+  <h2>5. International Data Transfers</h2>
+  <p>Some service providers (including Stripe, GitHub, and email/cloud infrastructure) may process data outside the UK or European Economic Area (EEA), including in the United States. Where such transfers occur, they are protected by recognised legal safeguards, including adequacy decisions (such as the UK Extension / EU-US Data Privacy Framework where certified) and/or Standard Contractual Clauses (SCCs) and the UK International Data Transfer Addendum (IDTA).</p>
+</div>
+<div class="faq-item">
+  <h2>6. Data Retention Periods</h2>
+  <ul><li>Order, invoicing &amp; statutory accounting records: retained for the mandatory statutory accounting and tax period (6 years under UK tax law; up to 10 years where required under French commercial/accounting law), then securely deleted or anonymised.</li><li>Customer support emails: retained for up to 24 months following resolution of your enquiry, unless required longer to administer an active licence or resolve a legal claim.</li><li>Technical server logs &amp; essential cookies: retained briefly by our hosting providers according to their standard security/session schedules.</li></ul>
+</div>
+<div class="faq-item">
+  <h2>7. Cookies &amp; Tracking</h2>
+  <p>Our Payhip storefront uses essential cookies strictly necessary for basket, checkout, payment security, and file-download functionality. You can control or block cookies in your browser settings, though disabling essential cookies may prevent checkout from working. Our informational site (ahlgoos.com) sets no advertising or cross-site tracking cookies.</p>
+</div>
+<div class="faq-item">
+  <h2>8. Your Data Protection Rights (UK &amp; EU GDPR)</h2>
+  <p>Under applicable data-protection law, you have the right to:</p>
+  <ul><li>Access a copy of the personal data we hold about you;</li><li>Rectify inaccurate or incomplete personal data;</li><li>Erase your personal data where no statutory obligation requires retention;</li><li>Restrict processing of your personal data in certain circumstances;</li><li>Data portability (receive data you provided in a structured, machine-readable format);</li><li>Object to processing based on legitimate interests; and</li><li>Withdraw consent at any time where processing relies on consent.</li></ul>
+  <p>To exercise any right, email <a href="mailto:support@ahlgoos.com">support@ahlgoos.com</a>. We respond within one month.</p>
+</div>
+<div class="faq-item">
+  <h2>9. Right to Lodge a Complaint</h2>
+  <p>If you believe your data-protection rights have been infringed, you have the right to lodge a complaint with a supervisory authority, including:</p>
+  <ul><li>United Kingdom: Information Commissioner&#x27;s Office (ICO) — <a href="https://ico.org.uk" rel="noopener">https://ico.org.uk</a></li><li>France: Commission Nationale de l&#x27;Informatique et des Libertés (CNIL) — <a href="https://www.cnil.fr" rel="noopener">https://www.cnil.fr</a></li><li>Or your local EU/EEA data-protection supervisory authority.</li></ul>
+</div>
+<div class="faq-item">
+  <h2>10. Updates &amp; Contact</h2>
+  <p>We may update this Privacy Policy to reflect operational or legal changes; the latest version is always published on our storefront. Privacy enquiries: <a href="mailto:support@ahlgoos.com">support@ahlgoos.com</a>.</p>
+</div>
 </div></section>
 <footer><div class="wrap">
   <p><strong>AHLGoOS</strong> — UK B2B Excel Finance &amp; Operational Workbooks (en-GB · GBP&nbsp;£). All 16 workbooks delivered instantly via <a href="https://payhip.com/AHLGoOS">Payhip</a> with secure GBP checkout processed by Stripe.</p>
