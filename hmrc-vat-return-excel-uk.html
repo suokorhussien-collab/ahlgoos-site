@@ -49,8 +49,15 @@ h2 { color:var(--navy); font-size:1.7rem; margin:0 0 12px; }
 .faq-item p { margin:0; color:var(--slate); }
 footer { background:var(--navy); color:#CBD5E1; padding:32px 0; font-size:0.9rem; }
 footer a { color:#10B981; text-decoration:none; }
+/* social icons (T-111 prep) */
+.social-links { display:flex; justify-content:flex-start; align-items:center; gap:10px; margin:14px 0 6px; flex-wrap:wrap; }
+.social-links .social-label { color:#CBD5E1; font-size:0.9rem; margin-right:2px; }
+.social-links a.social-icon { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%; background:#112A4D; border:1px solid #475569; color:#F8FAFC; text-decoration:none; transition:background .15s,border-color .15s,color .15s; }
+.social-links a.social-icon:hover, .social-links a.social-icon:focus-visible { background:#10B981; border-color:#10B981; color:#0B1F3A; outline:none; }
+.social-links a.social-icon:focus-visible { box-shadow:0 0 0 3px rgba(16,185,129,.45); }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does this workbook submit VAT returns directly to HMRC?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a structured record-keeping and 9-Box calculation aid. You verify your figures here and submit via your MTD-compatible filing software or accountant."}}, {"@type": "Question", "name": "Which UK VAT rates are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Standard (20%), Reduced (5%), Zero-Rated (0%), and Exempt entries are supported across the Sales and Purchase Ledgers."}}, {"@type": "Question", "name": "Which version of Excel is required?", "acceptedAnswer": {"@type": "Answer", "text": "Tested and supported on Microsoft 365 desktop (Windows only). Standard .xlsx file with no macros, external links, or 365-only functions. Compatibility with Excel 2019, Excel 2021, macOS, or Excel Online is not guaranteed and is excluded from support."}}, {"@type": "Question", "name": "How many UK entities are covered by the licence?", "acceptedAnswer": {"@type": "Answer", "text": "Core VAT & Cashflow OS (£79) covers 1 UK entity. For up to 6 UK group entities, choose Multi-Entity Organisation Pack (£299)."}}]}</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <header><div class="wrap"><nav>
@@ -78,6 +85,11 @@ footer a { color:#10B981; text-decoration:none; }
     </div></section>
 <footer><div class="wrap">
   <p><strong>AHLGoOS</strong> — UK B2B Excel Finance &amp; Operational Workbooks (en-GB · GBP&nbsp;£). All 16 workbooks delivered instantly via <a href="https://payhip.com/AHLGoOS">Payhip</a> with secure GBP checkout processed by Stripe.</p>
+  <div class="social-links" role="navigation" aria-label="Official AHLGoOS social channels">
+    <span class="social-label">Follow AHLGoOS:</span>
+    <a class="social-icon" href="https://www.youtube.com/@AHLGoOS" target="_blank" rel="noopener noreferrer" aria-label="AHLGoOS on YouTube (@AHLGoOS)" title="YouTube"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+    <a class="social-icon" href="https://x.com/AHLGoOS_UK" target="_blank" rel="noopener noreferrer" aria-label="AHLGoOS on X (@AHLGoOS_UK)" title="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/></svg></a>
+  </div>
   <p><a href="/terms.html">Terms &amp; Licence</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/refund-policy.html">Refund Policy</a> · <a href="/links.html">All 16 Products</a> · <a href="/contact.html">support@ahlgoos.com</a></p>
   <p style="font-size:0.82rem;color:#94A3B8;">Accounting Disclaimer: This workbook is an operational record-keeping and calculation aid only. It does not constitute regulated tax, legal, or statutory audit advice; final HMRC filings and statutory compliance remain the responsibility of your organisation and qualified accountant.</p>
 </div></footer>
