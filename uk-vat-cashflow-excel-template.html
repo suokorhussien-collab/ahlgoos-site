@@ -1,118 +1,85 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UK VAT and Cashflow Excel Template for SMEs | AHLGoOS</title>
-  <meta name="description" content="An HMRC-ready VAT tracker and 13-week rolling cashflow forecast in one Microsoft Excel workbook for UK SMEs. One-off £79 GBP licence, no monthly subscription.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://ahlgoos.com/uk-vat-cashflow-excel-template.html">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="en_GB">
-  <meta property="og:site_name" content="AHLGoOS">
-  <meta property="og:title" content="UK VAT and Cashflow Excel Template for SMEs | AHLGoOS">
-  <meta property="og:description" content="An HMRC-ready VAT tracker and 13-week rolling cashflow forecast in one Microsoft Excel workbook for UK SMEs. One-off £79 GBP licence, no monthly subscription.">
-  <meta property="og:url" content="https://ahlgoos.com/uk-vat-cashflow-excel-template.html">
-  <meta property="og:image" content="https://ahlgoos.com/og-card.svg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="UK VAT and Cashflow Excel Template for SMEs | AHLGoOS">
-  <meta name="twitter:description" content="An HMRC-ready VAT tracker and 13-week rolling cashflow forecast in one Microsoft Excel workbook for UK SMEs. One-off £79 GBP licence, no monthly subscription.">
-  <meta name="twitter:image" content="https://ahlgoos.com/og-card.svg">
-  <link rel="stylesheet" href="styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Core VAT & Cashflow OS","description":"An HMRC-ready VAT tracker and 13-week rolling cashflow forecast in one Microsoft Excel workbook for UK SMEs. One-off £79 GBP licence, no monthly subscription.","brand":{"@type":"Brand","name":"AHLGoOS"},"url":"https://ahlgoos.com/uk-vat-cashflow-excel-template.html","image":"https://ahlgoos.com/og-card.svg","offers":{"@type":"Offer","price":"79.00","priceCurrency":"GBP","availability":"https://schema.org/InStock","url":"https://buy.stripe.com/00w5kD3Rnb0a7nbe452VG00"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I set it up?","acceptedAnswer":{"@type":"Answer","text":"Open the workbook, enter your UK company details and VAT quarter dates on the setup sheet, and input your opening bank balances. The included onboarding guide walks your team through each step in under 45 minutes."}},{"@type":"Question","name":"Which versions of Microsoft Excel are supported?","acceptedAnswer":{"@type":"Answer","text":"Built natively for Microsoft Excel for Microsoft 365 and Excel 2019 or newer on Windows and macOS, with no macros or external plug-ins."}},{"@type":"Question","name":"How is checkout and invoice delivery handled?","acceptedAnswer":{"@type":"Answer","text":"Checkout is processed securely in GBP (£) via Stripe. You receive an automatic commercial invoice by email and immediate post-purchase fulfilment confirmation."}},{"@type":"Question","name":"Is there any recurring monthly subscription?","acceptedAnswer":{"@type":"Answer","text":"No. Core VAT & Cashflow OS is a one-off £79 commercial licence for a single UK entity."}}]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK VAT & Cashflow Excel Template — AHLGoOS</title>
+<meta name="description" content="Audit-ready UK VAT 9-Box and 13-week cashflow Excel workbook for UK SMEs and accountants.">
+<link rel="canonical" href="https://ahlgoos.com/uk-vat-cashflow-excel-template.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UK VAT & Cashflow Excel Template — AHLGoOS">
+<meta property="og:description" content="Audit-ready UK VAT 9-Box and 13-week cashflow Excel workbook for UK SMEs and accountants.">
+<meta property="og:url" content="https://ahlgoos.com/uk-vat-cashflow-excel-template.html">
+<meta property="og:image" content="https://ahlgoos.com/og-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="UK VAT & Cashflow Excel Template — AHLGoOS">
+<meta name="twitter:description" content="Audit-ready UK VAT 9-Box and 13-week cashflow Excel workbook for UK SMEs and accountants.">
+<meta name="twitter:image" content="https://ahlgoos.com/og-card.png">
+<style>
+:root { --navy:#0B1F3A; --navy-card:#112A4D; --emerald:#10B981; --gold:#D4A017; --slate:#475569; --bg:#F8FAFC; --ink:#0F172A; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+a { color:#0B1F3A; }
+header { background:var(--navy); color:#F8FAFC; padding:18px 24px; border-bottom:4px solid var(--emerald); }
+.wrap { max-width:1160px; margin:0 auto; padding:0 20px; }
+nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+.brand { font-weight:800; font-size:1.25rem; color:#F8FAFC; text-decoration:none; letter-spacing:0.3px; }
+.brand span { color:var(--emerald); }
+.nav-links { display:flex; gap:18px; flex-wrap:wrap; }
+.nav-links a { color:#E2E8F0; text-decoration:none; font-size:0.95rem; font-weight:500; }
+.nav-links a:hover { color:var(--emerald); }
+.hero { background:var(--navy); color:#F8FAFC; padding:56px 0 48px; }
+.hero h1 { font-size:clamp(1.9rem,4vw,2.85rem); line-height:1.2; margin:0 0 16px; max-width:860px; }
+.hero p { color:#CBD5E1; font-size:1.1rem; max-width:760px; margin:0 0 24px; }
+.pill { display:inline-block; background:var(--emerald); color:var(--navy); font-weight:700; font-size:0.82rem; padding:6px 12px; border-radius:999px; margin-bottom:14px; }
+.btn { display:inline-block; background:var(--emerald); color:var(--navy); font-weight:700; text-decoration:none; padding:12px 22px; border-radius:10px; }
+.btn-gold { background:var(--gold); color:var(--navy); }
+.trust { margin-top:18px; font-size:0.9rem; color:#94A3B8; }
+section { padding:48px 0; }
+h2 { color:var(--navy); font-size:1.7rem; margin:0 0 12px; }
+.sub { color:var(--slate); margin:0 0 26px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+.card { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:22px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 2px 6px rgba(11,31,58,0.04); }
+.eyebrow { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:#059669; margin-bottom:6px; }
+.card h3 { margin:0 0 8px; font-size:1.15rem; color:var(--navy); }
+.price { font-size:1.45rem; font-weight:800; color:var(--navy); margin:10px 0 6px; }
+.meta { font-size:0.85rem; color:var(--slate); margin-bottom:14px; }
+.faq-item { background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:18px 20px; margin-bottom:14px; }
+.faq-item h3 { margin:0 0 6px; font-size:1.05rem; color:var(--navy); }
+.faq-item p { margin:0; color:var(--slate); }
+footer { background:var(--navy); color:#CBD5E1; padding:32px 0; font-size:0.9rem; }
+footer a { color:#10B981; text-decoration:none; }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this template compliant with UK date and currency standards?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every sheet uses UK dd/mm/yyyy dates, GBP (£) currency formatting, and British English (en-GB) terminology."}}, {"@type": "Question", "name": "Can I use this for multiple group companies?", "acceptedAnswer": {"@type": "Answer", "text": "CORE-1 (£79) covers 1 UK entity. For up to 6 UK group entities, select CORE-3 Multi-Entity Organisation Pack (£299)."}}]}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="index.html">AHLGo<span>OS</span></a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="index.html#architecture">Architecture</a>
-        <a href="index.html#pricing">GBP Licences</a>
-        <a href="index.html#guides">UK Guides</a>
-        <a href="links.html">Links</a>
-        <a class="btn btn-primary" href="index.html#pricing">View Licences</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="seo-hero">
-    <div class="container">
-      <div class="breadcrumb"><a href="index.html">AHLGoOS</a> &rsaquo; UK Finance Specifications</div>
-      <span class="eyebrow">Single Entity · £79 GBP</span>
-      <h1>UK VAT and Cashflow Excel Template</h1>
-      <p class="lead">An HMRC-ready VAT tracker and 13-week rolling cashflow forecast in one Microsoft Excel workbook for UK SMEs. One-off £79 GBP licence, no monthly subscription.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="https://buy.stripe.com/00w5kD3Rnb0a7nbe452VG00" rel="noopener">Buy Core VAT & Cashflow OS (£79)</a>
-        <a class="btn btn-outline-light" href="index.html#pricing">Compare All 3 GBP Tiers</a>
+<header><div class="wrap"><nav>
+  <a class="brand" href="/">AHLGo<span>OS</span></a>
+  <div class="nav-links">
+    <a href="/#core-suites">Core Suites</a>
+    <a href="/#specialist-ledgers">Specialist Ledgers</a>
+    <a href="/hmrc-vat-return-excel-uk.html">UK Guides</a>
+    <a href="/links.html">Storefront</a>
+    <a href="/contact.html">Contact</a>
+  </div>
+</nav></div></header>
+<section><div class="wrap">
+      <span class="pill">UK B2B FINANCE GUIDE · EN-GB</span>
+      <h1>UK VAT & Cashflow Excel Template — AHLGoOS</h1>
+      <p class="sub">Audit-ready UK VAT 9-Box and 13-week cashflow Excel workbook for UK SMEs and accountants.</p>
+      <div class="card" style="margin-bottom:28px;">
+        <div class="eyebrow">Recommended Workbook · CORE-1</div>
+        <h3>Core VAT & Cashflow OS — £79 GBP</h3>
+        <p style="color:#475569;">Structured UK VAT 9-Box preparation, Sales & Purchase Ledgers, and 13-week rolling cashflow visibility for a single UK entity. Licence: 1 UK entity.</p>
+        <div><a class="btn" href="https://payhip.com/b/YwW5P" rel="noopener">View &amp; Buy on Payhip&nbsp;→</a></div>
       </div>
-    </div>
-  </section>
-
-  <main class="section">
-    <div class="container seo-grid">
-      <article class="seo-article">
-        <h2>What Is Included in Core VAT & Cashflow OS</h2>
-        <ul>
-          <li>HMRC-ready VAT Box 1–9 reconciliation schedules (20%, 5%, 0%, exempt, and reverse-charge tracking)</li>
-          <li>13-week rolling cashflow forecast with weekly bank balance and debtor/creditor timing</li>
-          <li>UK statutory tax calendar for VAT quarters, PAYE/NIC, and Corporation Tax provisioning</li>
-          <li>Zero-macro native Excel formulas compatible with Microsoft 365 and Excel 2019+</li>
-          <li>Step-by-step UK executive onboarding guide for sub-45-minute deployment</li>
-        </ul>
-        <h2>Built Around UK VAT Quarters & Treasury Discipline</h2>
-        <p>Generic spreadsheets break when VAT rates, reverse-charge entries, and supplier payment runs collide at quarter-end. Core VAT & Cashflow OS separates input/output VAT reconciliation cleanly while feeding cash commitments directly into a rolling 13-week liquidity view so directors can spot shortfalls weeks ahead.</p>
-        <h2>Zero IT Blocks, Zero Recurring SaaS Fees</h2>
-        <p>Everything runs inside standard Microsoft Excel without third-party add-ins or VBA macros that trigger corporate IT blocks. Pay once in GBP (£79) and keep full ownership of your financial models inside your own Microsoft 365 or local environment.</p>
-
-        <h2>Frequently Asked Questions</h2>
-        <h3>How do I set it up?</h3>
-        <p>Open the workbook, enter your UK company details and VAT quarter dates on the setup sheet, and input your opening bank balances. The included onboarding guide walks your team through each step in under 45 minutes.</p>
-        <h3>Which versions of Microsoft Excel are supported?</h3>
-        <p>Built natively for Microsoft Excel for Microsoft 365 and Excel 2019 or newer on Windows and macOS, with no macros or external plug-ins.</p>
-        <h3>How is checkout and invoice delivery handled?</h3>
-        <p>Checkout is processed securely in GBP (£) via Stripe. You receive an automatic commercial invoice by email and immediate post-purchase fulfilment confirmation.</p>
-        <h3>Is there any recurring monthly subscription?</h3>
-        <p>No. Core VAT & Cashflow OS is a one-off £79 commercial licence for a single UK entity.</p>
-
-        <h2>Related UK Operating Systems</h2>
-        <ul>
-          <li><a href="board-pack-excel-template-uk.html">Executive Finance Control Suite (£149) — UK Board Pack Excel Template</a></li>
-          <li><a href="multi-entity-consolidation-excel-uk.html">Multi-Entity Organisation Pack (£299) — Group Consolidation Excel Pack</a></li>
-          <li><a href="index.html">Return to AHLGoOS Homepage</a></li>
-        </ul>
-      </article>
-
-      <aside class="seo-sidebar" aria-label="Licence summary">
-        <span class="kpi-badge">Single Entity · £79 GBP</span>
-        <h2 style="margin:10px 0 6px;color:var(--navy);font-size:1.3rem;">Core VAT & Cashflow OS</h2>
-        <div class="price-tag">£79</div>
-        <div class="price-sub">One-off GBP commercial licence &middot; No monthly fee</div>
-        <ul class="feature-list">
-          <li>HMRC-ready VAT Box 1–9 reconciliation schedules (20%, 5%, 0%, exempt, and reverse-charge tracking)</li>
-          <li>13-week rolling cashflow forecast with weekly bank balance and debtor/creditor timing</li>
-          <li>UK statutory tax calendar for VAT quarters, PAYE/NIC, and Corporation Tax provisioning</li>
-          <li>Zero-macro native Excel formulas compatible with Microsoft 365 and Excel 2019+</li>
-          <li>Step-by-step UK executive onboarding guide for sub-45-minute deployment</li>
-        </ul>
-        <a class="btn btn-primary" style="width:100%" href="https://buy.stripe.com/00w5kD3Rnb0a7nbe452VG00" rel="noopener">Secure Stripe Checkout (£79)</a>
-        <p class="checkout-note">Processed in GBP (£) via Stripe with an automatic commercial invoice sent to your work email. Support: <a href="mailto:support@ahlgoos.com">support@ahlgoos.com</a></p>
-      </aside>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div>&copy; 2026 AHLGoOS &middot; UK Financial Control &amp; VAT Operating Systems &middot; <a href="mailto:support@ahlgoos.com">support@ahlgoos.com</a></div>
-      <nav class="footer-links" aria-label="Footer navigation">
-        <a href="index.html">Home</a>
-        <a href="links.html">Links</a>
-        <a href="privacy-policy.html">Privacy Policy</a>
-        <a href="terms.html">Licence Terms</a>
-        <a href="refund-policy.html">Refund Policy</a>
-      </nav>
-    </div>
-  </footer>
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-item"><h3>Is this template compliant with UK date and currency standards?</h3><p>Yes. Every sheet uses UK dd/mm/yyyy dates, GBP (£) currency formatting, and British English (en-GB) terminology.</p></div><div class="faq-item"><h3>Can I use this for multiple group companies?</h3><p>CORE-1 (£79) covers 1 UK entity. For up to 6 UK group entities, select CORE-3 Multi-Entity Organisation Pack (£299).</p></div>
+    </div></section>
+<footer><div class="wrap">
+  <p><strong>AHLGoOS</strong> — UK B2B Excel Finance &amp; Operational Workbooks (en-GB · GBP&nbsp;£). All 16 workbooks delivered instantly via <a href="https://payhip.com/AHLGoOS">Payhip</a> with secure GBP checkout processed by Stripe.</p>
+  <p><a href="/terms.html">Terms &amp; Licence</a> · <a href="/privacy-policy.html">Privacy Policy</a> · <a href="/refund-policy.html">Refund Policy</a> · <a href="/links.html">All 16 Products</a> · <a href="/contact.html">support@ahlgoos.com</a></p>
+  <p style="font-size:0.82rem;color:#94A3B8;">Accounting Disclaimer: This workbook is an operational record-keeping and calculation aid only. It does not constitute regulated tax, legal, or statutory audit advice; final HMRC filings and statutory compliance remain the responsibility of your organisation and qualified accountant.</p>
+</div></footer>
 </body>
 </html>
