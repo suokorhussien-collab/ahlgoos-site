@@ -1,0 +1,61 @@
+name: sync-og-card-to-gh-pages
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/b64/og-card.png.b64'
+      - '.github/workflows/sync-og-card-to-gh-pages.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: sync-og-card
+  cancel-in-progress: false
+jobs:
+  sync-og-card:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-src
+      - name: Checkout gh-pages
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: gh-pages-dst
+      - name: Decode and verify og-card.png SHA-256
+        run: |
+          set -e
+          base64 -d main-src/.github/b64/og-card.png.b64 > gh-pages-dst/og-card.png
+          EXPECTED="9d48f7441c1c0e59de962863e2ae8fb6a810723ff02b5a72eaf42cea7d155594"
+          ACTUAL="$(sha256sum gh-pages-dst/og-card.png | awk '{print $1}')"
+          SIZE="$(stat -c%s gh-pages-dst/og-card.png)"
+          echo "Decoded og-card.png: ${SIZE} bytes, sha256=${ACTUAL}"
+          test "$ACTUAL" = "$EXPECTED"
+          cp gh-pages-dst/og-card.png main-src/og-card.png
+      - name: Commit and push og-card.png to gh-pages
+        working-directory: gh-pages-dst
+        run: |
+          git config user.name "AHLGoOS Deploy Bot"
+          git config user.email "support@ahlgoos.com"
+          git add og-card.png
+          if git diff --cached --quiet; then
+            echo "gh-pages og-card.png unchanged"
+          else
+            git commit -m "Add binary og-card.png (54986 B) for social previews"
+            git push origin gh-pages
+          fi
+      - name: Commit and push og-card.png to main
+        working-directory: main-src
+        run: |
+          git config user.name "AHLGoOS Deploy Bot"
+          git config user.email "support@ahlgoos.com"
+          git add og-card.png
+          if git diff --cached --quiet; then
+            echo "main og-card.png unchanged"
+          else
+            git commit -m "Sync binary og-card.png on main [skip ci]"
+            git push origin main
+          fi
