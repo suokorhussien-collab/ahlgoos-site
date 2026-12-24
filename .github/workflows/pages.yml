@@ -23,11 +23,40 @@ jobs:
           enablement: true
       - name: Stage site
         run: |
+          set -e
           mkdir -p _site
-          cp -r *.html styles.css robots.txt sitemap.xml llms.txt .nojekyll CNAME og-card.svg favicon.svg _site/
+          cp -r *.html styles.css robots.txt sitemap.xml llms.txt .nojekyll CNAME favicon.svg _site/
           if [ -f og-card.png ]; then cp og-card.png _site/; fi
           if [ -d delivery ]; then cp -r delivery _site/; fi
           if [ -d vat ]; then cp -r vat _site/; fi
+          if [ -d assets ]; then cp -r assets _site/; fi
+          if [ -d .github/b64/covers ]; then
+            mkdir -p _site/assets/covers
+            for f in .github/b64/covers/*.webp.b64; do
+              [ -f "$f" ] || continue
+              base="$(basename "$f" .b64)"
+              base64 -d "$f" > "_site/assets/covers/$base"
+            done
+            TARGET_DIR="_site/assets/covers"
+            {
+          echo "83eb88c8a0425de62c1846d27f67ac1447c00103bcc2f4dacca11cb9a2a3b1ab  ${TARGET_DIR}/CORE-1_cover_v10.webp"
+          echo "865d138ef5de27836803752756fde74cb52055aeb2e8f4bb8928a509cf80c5b9  ${TARGET_DIR}/CORE-2_cover_v10.webp"
+          echo "3d11cbac42f84545736a988fbc2d5a0406aa5651359889c25e0efc95d9ff5e27  ${TARGET_DIR}/CORE-3_cover_v10.webp"
+          echo "4afd152c0753e47cf57725f7b4aca8f6b3d4fa0c14bd89c4631ff376ea58da3b  ${TARGET_DIR}/HT-01_cover_v10.webp"
+          echo "5a2ff7407e18111fb73d1dc2439ed128bf4865bb684d623b9904939637852b00  ${TARGET_DIR}/HT-02_cover_v10.webp"
+          echo "d68636473cfd84196485251426cd3aece7061d0d479a42424f6f0a1aa0b84653  ${TARGET_DIR}/HT-04_cover_v10.webp"
+          echo "3090d05c07754efbd621eb414a05c53b16c2d93f585c91a2a40da9721792c8a5  ${TARGET_DIR}/HT-05_cover_v10.webp"
+          echo "f148504d61fc4411ffd4574e90dff9a04d4875fc059a08759cf7e63f8af3e4a6  ${TARGET_DIR}/HT-06_cover_v10.webp"
+          echo "15da86db92a6004f20161ff401950e28b02d870028a12866057da3a184a5084f  ${TARGET_DIR}/HT-08_cover_v10.webp"
+          echo "b44f19361a42f3eb6068f1cabb0d7adcebacf9234809b45da83b6cdb81b18d35  ${TARGET_DIR}/HT-10_cover_v10.webp"
+          echo "fd6bffe4d5c914f618075241075ca93e286db227adbd201fa0ae77ae78e36fc0  ${TARGET_DIR}/HT-11_cover_v10.webp"
+          echo "98e4e4f3e75471201f84115371310c90aba2ca0da67a6997b191b25fa1b2ded3  ${TARGET_DIR}/HT-12_cover_v10.webp"
+          echo "7ec6f92d2404073bcaee883cd34db69ba0827f1fb1a1475be16e140e5fc63a0a  ${TARGET_DIR}/HT-15_cover_v10.webp"
+          echo "d2a6f7ec1b524048364cfc1565cfcc826657bc74f155e529ab50a045cf40ac55  ${TARGET_DIR}/HT-17_cover_v10.webp"
+          echo "d0c00cdca3aaa0df98586fe64e3c2111eda98c84cdd71da6553a03259108f7c4  ${TARGET_DIR}/HT-19_cover_v10.webp"
+          echo "a7051b86ffe61d8a346fa6fb9ec86adb34bde39df1d0fe71d0db802cfbd52fef  ${TARGET_DIR}/HT-20_cover_v10.webp"
+            } | sha256sum -c -
+          fi
           if [ -d _site/delivery/b64 ]; then
             mkdir -p _site/delivery/files
             for f in _site/delivery/b64/*.zip.b64; do
