@@ -25,57 +25,82 @@ jobs:
         with:
           ref: gh-pages
           path: gh-pages-dst
-      - name: Decode and verify all 16 WebP covers SHA-256
+      - name: Decode and verify all 16 v11 WebP covers SHA-256
         run: |
           set -e
+          COUNT="$(find main-src/.github/b64/covers -maxdepth 1 -name '*_cover_v11.webp.b64' | wc -l)"
+          if [ "$COUNT" -ne 16 ]; then
+            echo "Only $COUNT/16 v11 cover b64 files present yet; skipping until all 16 arrive."
+            exit 0
+          fi
           mkdir -p gh-pages-dst/assets/covers main-src/assets/covers
-          for f in main-src/.github/b64/covers/*.webp.b64; do
-            [ -f "$f" ] || continue
+          rm -f gh-pages-dst/assets/covers/*_cover_v10.webp main-src/assets/covers/*_cover_v10.webp
+          for f in main-src/.github/b64/covers/*_cover_v11.webp.b64; do
             base="$(basename "$f" .b64)"
             base64 -d "$f" > "gh-pages-dst/assets/covers/$base"
             cp "gh-pages-dst/assets/covers/$base" "main-src/assets/covers/$base"
           done
           TARGET_DIR="gh-pages-dst/assets/covers"
           {
-          echo "83eb88c8a0425de62c1846d27f67ac1447c00103bcc2f4dacca11cb9a2a3b1ab  ${TARGET_DIR}/CORE-1_cover_v10.webp"
-          echo "865d138ef5de27836803752756fde74cb52055aeb2e8f4bb8928a509cf80c5b9  ${TARGET_DIR}/CORE-2_cover_v10.webp"
-          echo "3d11cbac42f84545736a988fbc2d5a0406aa5651359889c25e0efc95d9ff5e27  ${TARGET_DIR}/CORE-3_cover_v10.webp"
-          echo "4afd152c0753e47cf57725f7b4aca8f6b3d4fa0c14bd89c4631ff376ea58da3b  ${TARGET_DIR}/HT-01_cover_v10.webp"
-          echo "5a2ff7407e18111fb73d1dc2439ed128bf4865bb684d623b9904939637852b00  ${TARGET_DIR}/HT-02_cover_v10.webp"
-          echo "d68636473cfd84196485251426cd3aece7061d0d479a42424f6f0a1aa0b84653  ${TARGET_DIR}/HT-04_cover_v10.webp"
-          echo "3090d05c07754efbd621eb414a05c53b16c2d93f585c91a2a40da9721792c8a5  ${TARGET_DIR}/HT-05_cover_v10.webp"
-          echo "f148504d61fc4411ffd4574e90dff9a04d4875fc059a08759cf7e63f8af3e4a6  ${TARGET_DIR}/HT-06_cover_v10.webp"
-          echo "15da86db92a6004f20161ff401950e28b02d870028a12866057da3a184a5084f  ${TARGET_DIR}/HT-08_cover_v10.webp"
-          echo "b44f19361a42f3eb6068f1cabb0d7adcebacf9234809b45da83b6cdb81b18d35  ${TARGET_DIR}/HT-10_cover_v10.webp"
-          echo "fd6bffe4d5c914f618075241075ca93e286db227adbd201fa0ae77ae78e36fc0  ${TARGET_DIR}/HT-11_cover_v10.webp"
-          echo "98e4e4f3e75471201f84115371310c90aba2ca0da67a6997b191b25fa1b2ded3  ${TARGET_DIR}/HT-12_cover_v10.webp"
-          echo "7ec6f92d2404073bcaee883cd34db69ba0827f1fb1a1475be16e140e5fc63a0a  ${TARGET_DIR}/HT-15_cover_v10.webp"
-          echo "d2a6f7ec1b524048364cfc1565cfcc826657bc74f155e529ab50a045cf40ac55  ${TARGET_DIR}/HT-17_cover_v10.webp"
-          echo "d0c00cdca3aaa0df98586fe64e3c2111eda98c84cdd71da6553a03259108f7c4  ${TARGET_DIR}/HT-19_cover_v10.webp"
-          echo "a7051b86ffe61d8a346fa6fb9ec86adb34bde39df1d0fe71d0db802cfbd52fef  ${TARGET_DIR}/HT-20_cover_v10.webp"
+          echo "bb2ccdc84aa767dcb286314a426263a71d866a9d07011b4f4e8cdd444eee3f23  ${TARGET_DIR}/CORE-1_cover_v11.webp"
+          echo "9be6a76c9f7d1edfbd9e52401c9aa093e3d5a909c44a8111d7d5a29a527d2bb1  ${TARGET_DIR}/CORE-2_cover_v11.webp"
+          echo "922755ca0fd2041791e8b6b8cb7b703d8764988cd83eae6c6406f99bf34fb917  ${TARGET_DIR}/CORE-3_cover_v11.webp"
+          echo "7db0a583f0e3aee8d85e959db3b2c44827a3b36077535fcbb140774b8c23fb9d  ${TARGET_DIR}/HT-01_cover_v11.webp"
+          echo "dd10eb505a8995b6788d12f69309b1a302f2ece25a1eb7ac1d77ba992756135b  ${TARGET_DIR}/HT-02_cover_v11.webp"
+          echo "6d768eb830eff805277ffe6e38e730caca391e45114e119bbcdcb796bb52bfcf  ${TARGET_DIR}/HT-04_cover_v11.webp"
+          echo "7347b4892a8ba95b8ab5c7118c0cbb7dfbf95de7d92ba1ded95cfa1c501cdca4  ${TARGET_DIR}/HT-05_cover_v11.webp"
+          echo "caea9ea649d5a42bddf3893df5b0d36ac0e60b77aafd665fca68608441a4f52a  ${TARGET_DIR}/HT-06_cover_v11.webp"
+          echo "e3f8855848721aeb1d94622cc34fd244b598de8a25aec0939a2d9bcaa3535d33  ${TARGET_DIR}/HT-08_cover_v11.webp"
+          echo "97b75baca3543d686931108d5abb32f41f11a3ecd298fde76c4527dbb1923853  ${TARGET_DIR}/HT-10_cover_v11.webp"
+          echo "df546d7c6973771c06aea5bbd35f44ce700e0d3787565ef3d4955ec38543a986  ${TARGET_DIR}/HT-11_cover_v11.webp"
+          echo "cd158c3b1e4c4b5bfc72292a1f2e170ffe45a7ca0978f7b3455f00498adfe928  ${TARGET_DIR}/HT-12_cover_v11.webp"
+          echo "6fc8c3412ed62febc9fbb1e7b32747fb7b86997da174985878320696a9e1d553  ${TARGET_DIR}/HT-15_cover_v11.webp"
+          echo "3c5be25724668a7c520b264e5aa2156e182188e5b940642fbd71c43193e1cf23  ${TARGET_DIR}/HT-17_cover_v11.webp"
+          echo "9166ea677ef536c3cd38210d6e6d1c23e5aab1e83ed41ee69e8373d252cf92eb  ${TARGET_DIR}/HT-19_cover_v11.webp"
+          echo "1dc66216826c24e5cfaefc2ee4220de3b2ce1da90f295a7ae954f028767c8f3e  ${TARGET_DIR}/HT-20_cover_v11.webp"
           } | sha256sum -c -
-          echo "All 16 WebP covers decoded and SHA-256 verified."
-      - name: Commit and push binary covers to gh-pages
+          TARGET_DIR="main-src/assets/covers"
+          {
+          echo "bb2ccdc84aa767dcb286314a426263a71d866a9d07011b4f4e8cdd444eee3f23  ${TARGET_DIR}/CORE-1_cover_v11.webp"
+          echo "9be6a76c9f7d1edfbd9e52401c9aa093e3d5a909c44a8111d7d5a29a527d2bb1  ${TARGET_DIR}/CORE-2_cover_v11.webp"
+          echo "922755ca0fd2041791e8b6b8cb7b703d8764988cd83eae6c6406f99bf34fb917  ${TARGET_DIR}/CORE-3_cover_v11.webp"
+          echo "7db0a583f0e3aee8d85e959db3b2c44827a3b36077535fcbb140774b8c23fb9d  ${TARGET_DIR}/HT-01_cover_v11.webp"
+          echo "dd10eb505a8995b6788d12f69309b1a302f2ece25a1eb7ac1d77ba992756135b  ${TARGET_DIR}/HT-02_cover_v11.webp"
+          echo "6d768eb830eff805277ffe6e38e730caca391e45114e119bbcdcb796bb52bfcf  ${TARGET_DIR}/HT-04_cover_v11.webp"
+          echo "7347b4892a8ba95b8ab5c7118c0cbb7dfbf95de7d92ba1ded95cfa1c501cdca4  ${TARGET_DIR}/HT-05_cover_v11.webp"
+          echo "caea9ea649d5a42bddf3893df5b0d36ac0e60b77aafd665fca68608441a4f52a  ${TARGET_DIR}/HT-06_cover_v11.webp"
+          echo "e3f8855848721aeb1d94622cc34fd244b598de8a25aec0939a2d9bcaa3535d33  ${TARGET_DIR}/HT-08_cover_v11.webp"
+          echo "97b75baca3543d686931108d5abb32f41f11a3ecd298fde76c4527dbb1923853  ${TARGET_DIR}/HT-10_cover_v11.webp"
+          echo "df546d7c6973771c06aea5bbd35f44ce700e0d3787565ef3d4955ec38543a986  ${TARGET_DIR}/HT-11_cover_v11.webp"
+          echo "cd158c3b1e4c4b5bfc72292a1f2e170ffe45a7ca0978f7b3455f00498adfe928  ${TARGET_DIR}/HT-12_cover_v11.webp"
+          echo "6fc8c3412ed62febc9fbb1e7b32747fb7b86997da174985878320696a9e1d553  ${TARGET_DIR}/HT-15_cover_v11.webp"
+          echo "3c5be25724668a7c520b264e5aa2156e182188e5b940642fbd71c43193e1cf23  ${TARGET_DIR}/HT-17_cover_v11.webp"
+          echo "9166ea677ef536c3cd38210d6e6d1c23e5aab1e83ed41ee69e8373d252cf92eb  ${TARGET_DIR}/HT-19_cover_v11.webp"
+          echo "1dc66216826c24e5cfaefc2ee4220de3b2ce1da90f295a7ae954f028767c8f3e  ${TARGET_DIR}/HT-20_cover_v11.webp"
+          } | sha256sum -c -
+          rm -f main-src/.github/b64/covers/*_cover_v10.webp.b64
+          echo "All 16 v11 WebP covers decoded, verified, and v10 covers removed."
+      - name: Commit and push binary v11 covers to gh-pages
         working-directory: gh-pages-dst
         run: |
           git config user.name "AHLGoOS Deploy Bot"
           git config user.email "support@ahlgoos.com"
-          git add assets/covers/
+          git add -A assets/covers/
           if git diff --cached --quiet; then
             echo "gh-pages assets/covers unchanged"
           else
-            git commit -m "Sync 16 binary v10 WebP covers to gh-pages"
+            git commit -m "Release v11: sync 16 binary v11 WebP covers and remove v10 covers"
             git push origin gh-pages
           fi
-      - name: Commit and push binary covers to main
+      - name: Commit and push binary v11 covers to main
         working-directory: main-src
         run: |
           git config user.name "AHLGoOS Deploy Bot"
           git config user.email "support@ahlgoos.com"
-          git add assets/covers/
+          git add -A assets/covers/ .github/b64/covers/
           if git diff --cached --quiet; then
-            echo "main assets/covers unchanged"
+            echo "main covers unchanged"
           else
-            git commit -m "Sync 16 binary v10 WebP covers on main [skip ci]"
+            git commit -m "Release v11: sync 16 binary v11 WebP covers and remove v10 covers/b64 [skip ci]"
             git push origin main
           fi
