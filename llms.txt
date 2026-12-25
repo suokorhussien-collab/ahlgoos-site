@@ -19,7 +19,7 @@
 - YouTube: https://www.youtube.com/@AHLGoOS
 - X: https://x.com/AHLGoOS_UK
 
-## All 16 Products (Release v11 — Payhip)
+## All 16 Products (Release v11)
 - [CORE-1 — Core VAT & Cashflow OS (£79 GBP)](https://payhip.com/b/YwW5P): Structured UK VAT 9-Box preparation, Sales & Purchase Ledgers, and 13-week rolling cashflow visibility for a single UK entity. Tabs: 7. Row capacity: 24 sales ledger rows + 24 purchase ledger rows per period (24+24 rows). Licence: 1 UK entity per licence (accountants/bookkeepers: separate licence required for each client company).
 - [CORE-2 — Executive Finance Control Suite (£149 GBP)](https://payhip.com/b/qgpCU): Executive finance control pack adding monthly P&L variance, Board Pack KPIs, AR/AP ageing control, and 12-month budget vs actuals. Tabs: 11. Row capacity: 24 sales ledger rows + 24 purchase ledger rows per period (24+24 rows). Licence: 1 UK entity per licence (accountants/bookkeepers: separate licence required for each client company).
 - [CORE-3 — Multi-Entity Organisation Pack (£299 GBP)](https://payhip.com/b/C4qOZ): GBP-only UK multi-entity consolidation workbook consolidating 6 standalone UK group entities (Entities A–F: HoldCo, Operations, Services, Distribution, Digital, Property) with automated intercompany eliminations and consolidated group P&L, EBITDA, and cashflow reporting. Tabs: 19. Row capacity: 24 sales ledger rows + 24 purchase ledger rows per period (24+24 rows). Licence: up to 6 UK group entities within one corporate group per licence; accountants require a separate licence per distinct client company or client group.
